@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamSurovih</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Баннер с днями до экзамена -->
+  <div id="countdownBanner" class="countdown-banner">
+    До экзамена осталось: <strong>--</strong> дней
+  </div>
+
+  <div class="container">
+    <h1>Тренажёр к экзамену</h1>
+    <p class="subtitle">3 теоретических + 1 практическое задание</p>
+
+    <button id="generateBtn">🎲 Сгенерировать задания</button>
+
+    <div id="result" class="result hidden">
+      <h2>Теория</h2>
+      <ol id="theoryList" class="task-list"></ol>
+
+      <h2>Практика</h2>
+      <div id="practiceTask" class="practice-task"></div>
+    </div>
+
+    <!-- Прогресс -->
+    <div class="progress-section">
+      <h2>Прогресс</h2>
+      <p id="progressText"></p>
+      <button id="resetBtn" class="reset-btn">Сбросить прогресс</button>
+    </div>
+  </div>
+
+  <!-- Плавающая кнопка "Все задания" -->
+  <button id="showAllBtn" class="floating-btn">Все задания</button>
+
+  <!-- Модальное окно со всеми заданиями -->
+  <div id="allTasksModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModalBtn">&times;</span>
+      <h2>Полный список заданий</h2>
+      <p class="modal-hint">Клик по заданию отмечает его как отработанное (или снимает отметку)</p>
+      
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="theory">Теория (<span id="theoryCount"></span>)</button>
+        <button class="tab-btn" data-tab="practice">Практика (<span id="practiceCount"></span>)</button>
+      </div>
+
+      <div class="modal-body">
+        <ol id="allTheoryList" class="tab-content active"></ol>
+        <ul id="allPracticeList" class="tab-content"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

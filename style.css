@@ -1,0 +1,349 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 40px 20px;
+  color: #333;
+}
+
+.countdown-banner {
+  max-width: 800px;
+  margin: 0 auto 20px;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 16px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.countdown-banner strong { font-size: 20px; }
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+h1 { text-align: center; margin-bottom: 8px; color: #333; }
+.subtitle { text-align: center; color: #777; margin-bottom: 24px; }
+
+button {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+button:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4); }
+button:active { transform: translateY(0); }
+
+.result { margin-top: 32px; animation: fadeIn 0.4s ease; }
+.result.hidden { display: none; }
+
+h2 { margin: 24px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #667eea; color: #667eea; }
+
+.task-list { padding-left: 24px; }
+.task-list li { margin-bottom: 12px; padding: 12px; background: #f5f7ff; border-radius: 8px; line-height: 1.5; }
+
+.practice-task { padding: 16px; background: #fff4e6; border-left: 4px solid #ff9800; border-radius: 8px; line-height: 1.5; }
+
+.progress-section { margin-top: 32px; padding-top: 24px; border-top: 2px dashed #eee; }
+.progress-section h2 { margin-top: 0; }
+#progressText { margin-bottom: 16px; color: #555; line-height: 1.6; }
+
+.reset-btn { background: #eee; color: #555; font-size: 14px; padding: 10px; }
+.reset-btn:hover { background: #ddd; box-shadow: none; }
+
+/* --- Плавающая кнопка --- */
+.floating-btn {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: auto;
+  padding: 14px 24px;
+  font-size: 16px;
+  border-radius: 30px;
+  background: #fff;
+  color: #667eea;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  z-index: 100;
+}
+.floating-btn:hover {
+  background: #f0f0ff;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+/* --- Модальное окно --- */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+.modal.hidden { display: none; }
+
+.modal-content {
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  width: 90%;
+  max-width: 700px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.modal-hint {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 12px;
+  font-style: italic;
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  font-size: 32px;
+  color: #999;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.close-btn:hover { color: #333; }
+
+.modal-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 8px;
+}
+
+.tab-btn {
+  width: auto;
+  padding: 8px 20px;
+  font-size: 15px;
+  background: #f5f7ff;
+  color: #555;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.tab-btn.active {
+  background: #667eea;
+  color: #fff;
+}
+
+.modal-body {
+  overflow-y: auto;
+  flex-grow: 1;
+  padding-right: 8px;
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* --- Стили для списков в модалке --- */
+#allTheoryList, #allPracticeList {
+  padding-left: 0;
+  list-style: none;
+}
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border-left: 4px solid transparent;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.task-item:hover {
+  background: #f0f0f0;
+}
+
+.task-checkbox {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  margin-top: 2px;
+}
+
+.task-checkbox:hover {
+  border-color: #667eea;
+}
+
+.task-checkbox.checked {
+  background: #4caf50;
+  border-color: #4caf50;
+}
+
+.task-checkbox.checked::after {
+  content: "✓";
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.task-text {
+  flex-grow: 1;
+  cursor: pointer;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s;
+}
+
+.task-text:hover {
+  color: #667eea;
+}
+
+.task-text.expanded {
+  -webkit-line-clamp: unset;
+  display: block;
+}
+
+.task-item.done .task-text {
+  text-decoration: line-through;
+  color: #888;
+}
+.task-item.done {
+  background: #e6ffed;
+  border-left-color: #4caf50;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ============================================
+   📱 АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
+   ============================================ */
+@media (max-width: 600px) {
+
+  /* Меньше отступы у контейнера */
+  body {
+    padding: 20px 10px;
+  }
+
+  .container {
+    padding: 20px 16px;
+    border-radius: 12px;
+  }
+
+  /* Заголовок чуть меньше */
+  h1 {
+    font-size: 22px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  /* Баннер с днями — компактнее */
+  .countdown-banner {
+    padding: 10px 14px;
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  .countdown-banner strong {
+    font-size: 17px;
+  }
+
+  /* Кнопка генерации — чуть меньше */
+  #generateBtn {
+    padding: 14px;
+    font-size: 16px;
+  }
+
+  /* Плавающая кнопка — снизу по центру, чтобы не мешала */
+  .floating-btn {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 16px;
+    padding: 12px 20px;
+    font-size: 15px;
+  }
+  .floating-btn:hover {
+    transform: translateX(-50%); /* Отменяем сдвиг вверх при наведении на телефоне */
+  }
+
+  /* Модальное окно — почти на весь экран */
+  .modal-content {
+    width: 96%;
+    max-height: 92vh;
+    padding: 20px 16px;
+    border-radius: 12px;
+  }
+
+  /* Вкладки — по центру и чуть меньше */
+  .modal-tabs {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+  .tab-btn {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  /* Задания в списке — крупнее кликабельная зона */
+  .task-item {
+    padding: 14px 12px;
+  }
+  .task-text {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .task-checkbox {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+
+  /* Прогресс — компактнее */
+  .progress-section h2 {
+    font-size: 18px;
+  }
+  #progressText {
+    font-size: 14px;
+  }
+}
