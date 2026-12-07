@@ -3,7 +3,7 @@
 // ============================================
 
 // 📅 Дата экзамена (формат: ГГГГ-ММ-ДД) — обязательно поменяй на свою!
-const EXAM_DATE = "2025-06-15"; 
+const EXAM_DATE = "2026-12-27"; 
 
 // 📚 50 теоретических вопросов
 const theoryQuestions = [
@@ -136,11 +136,11 @@ function updateCountdown() {
   const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
 
   if (days > 0) {
-    banner.innerHTML = `📅 До экзамена осталось: <strong>${days}</strong> ${plural(days, "день", "дня", "дней")}`;
+    banner.innerHTML = `До экзамена осталось: <strong>${days}</strong> ${plural(days, "день", "дня", "дней")}`;
   } else if (days === 0) {
-    banner.innerHTML = `🔥 <strong>Сегодня экзамен!</strong> Ни пуха, ни пера!`;
+    banner.innerHTML = `<strong>Сегодня экзамен!</strong>`;
   } else {
-    banner.innerHTML = `Экзамен уже прошёл. Надеюсь, всё сдал! 😎`;
+    banner.innerHTML = `Экзамен уже прошёл. Надеюсь, всё сдал!`;
   }
 }
 
